@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">SnoreScope</string>
+    <string name="live">EEM305   /   LIVE ANALYSIS</string>
+    <string name="offline">Disconnected</string>
+    <string name="mute">Silence alarm</string>
+    <string name="mic_off">Microphone off</string>
+    <string name="start">Start listening</string>
+    <string name="connection">MATLAB SERVER</string>
+    <string name="ip_label">Computer IP address</string>
+    <string name="ip_hint">192.168.1.10</string>
+    <string name="port_label">Port</string>
+    <string name="default_port">5050</string>
+    <string name="connect">Connect</string>
+    <string name="privacy">Use trusted Wi-Fi. Audio streams to your computer without encryption. The app and server do not save it. Listening stops when you leave this screen.</string>
+    <string name="mic_level">Input\u2002%1$d dBFS</string>
+</resources>

@@ -1,0 +1,31 @@
+﻿Group,Condition,Duration (s),Marked events,Model 8 detected,Model 9 detected,Controls,Model 8 control alarms,Model 9 control alarms,New detections,Lost detections
+Independent test,Speech,1,145,119,121,145,41,40,2,0
+Independent test,Speech,5,145,122,122,145,48,44,0,0
+Independent test,Mixed,1,145,120,119,145,42,41,0,1
+Independent test,Mixed,5,145,124,124,145,41,38,0,0
+Independent test,Ambient,1,145,121,121,145,40,38,2,2
+Independent test,Ambient,5,145,127,127,145,46,43,0,0
+"Same participants with silent files replaced",Speech,1,145,128,130,145,41,40,2,0
+"Same participants with silent files replaced",Speech,5,145,131,131,145,48,44,0,0
+"Same participants with silent files replaced",Mixed,1,145,129,128,145,42,41,0,1
+"Same participants with silent files replaced",Mixed,5,145,133,133,145,41,38,0,0
+"Same participants with silent files replaced",Ambient,1,145,130,130,145,40,38,2,2
+"Same participants with silent files replaced",Ambient,5,145,136,136,145,46,43,0,0
+Previous 20 participants,Speech,1,100,86,89,100,27,25,3,0
+Previous 20 participants,Speech,5,100,91,92,100,30,26,1,0
+Previous 20 participants,Mixed,1,100,84,88,100,26,25,4,0
+Previous 20 participants,Mixed,5,100,86,89,100,30,26,3,0
+Previous 20 participants,Ambient,1,100,85,88,100,27,25,3,0
+Previous 20 participants,Ambient,5,100,92,92,100,30,26,0,0
+Previous 14 participants,Speech,1,70,63,64,70,17,17,1,0
+Previous 14 participants,Speech,5,70,65,65,70,16,14,0,0
+Previous 14 participants,Mixed,1,70,63,65,70,14,14,2,0
+Previous 14 participants,Mixed,5,70,64,65,70,18,16,1,0
+Previous 14 participants,Ambient,1,70,62,62,70,15,15,0,0
+Previous 14 participants,Ambient,5,70,66,66,70,16,14,0,0
+Previous 16 participants,Speech,1,80,75,75,80,19,18,0,0
+Previous 16 participants,Speech,5,80,78,78,80,26,22,0,0
+Previous 16 participants,Mixed,1,80,76,76,80,23,23,0,0
+Previous 16 participants,Mixed,5,80,78,78,80,25,22,0,0
+Previous 16 participants,Ambient,1,80,73,73,80,20,20,0,0
+Previous 16 participants,Ambient,5,80,77,77,80,26,23,0,0

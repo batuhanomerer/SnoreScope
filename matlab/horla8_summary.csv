@@ -1,0 +1,19 @@
+﻿Group,Condition,Duration (s),Marked events,Model 7 detected,Model 8 detected,Controls,Model 7 control alarms,Model 8 control alarms,New detections,Lost detections
+Independent test,Speech,1,100,78,86,100,25,27,8,0
+Independent test,Speech,5,100,85,91,100,30,30,6,0
+Independent test,Mixed,1,100,78,84,100,25,26,6,0
+Independent test,Mixed,5,100,82,86,100,30,30,4,0
+Independent test,Ambient,1,100,75,85,100,26,27,10,0
+Independent test,Ambient,5,100,88,92,100,31,30,4,0
+Previous 14 participants,Speech,1,70,50,63,70,12,17,13,0
+Previous 14 participants,Speech,5,70,60,65,70,17,16,5,0
+Previous 14 participants,Mixed,1,70,53,63,70,12,14,10,0
+Previous 14 participants,Mixed,5,70,60,64,70,16,18,4,0
+Previous 14 participants,Ambient,1,70,47,62,70,12,15,15,0
+Previous 14 participants,Ambient,5,70,62,66,70,16,16,4,0
+Previous 16 participants,Speech,1,80,66,75,80,19,19,9,0
+Previous 16 participants,Speech,5,80,74,78,80,27,26,4,0
+Previous 16 participants,Mixed,1,80,69,76,80,21,23,7,0
+Previous 16 participants,Mixed,5,80,74,78,80,25,25,4,0
+Previous 16 participants,Ambient,1,80,58,73,80,18,20,15,0
+Previous 16 participants,Ambient,5,80,74,77,80,27,26,3,0

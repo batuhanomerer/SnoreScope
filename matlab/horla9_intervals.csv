@@ -1,0 +1,13 @@
+﻿Condition,Duration (s),Metric,Percent,Lower 95%,Upper 95%,Difference (pp),Lower 95% difference,Upper 95% difference
+Speech,1,Sensitivity,83.45,74.48,91.72,1.38,0.0,3.45
+Speech,1,Control alarm,27.59,16.53,40.69,-0.69,-3.45,1.38
+Speech,5,Sensitivity,84.14,74.48,92.41,0.0,0.0,0.0
+Speech,5,Control alarm,30.34,18.62,42.76,-2.76,-5.52,-0.69
+Mixed,1,Sensitivity,82.07,73.1,90.34,-0.69,-2.07,0.0
+Mixed,1,Control alarm,28.28,17.24,40.0,-0.69,-2.76,1.38
+Mixed,5,Sensitivity,85.52,76.55,93.1,0.0,0.0,0.0
+Mixed,5,Control alarm,26.21,15.17,37.93,-2.07,-4.83,0.0
+Ambient,1,Sensitivity,83.45,74.48,91.03,0.0,-2.76,2.76
+Ambient,1,Control alarm,26.21,14.48,38.62,-1.38,-3.45,0.0
+Ambient,5,Sensitivity,87.59,78.62,94.48,0.0,0.0,0.0
+Ambient,5,Control alarm,29.66,17.93,42.76,-2.07,-4.83,0.0

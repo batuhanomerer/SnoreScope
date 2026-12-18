@@ -1,0 +1,5 @@
+numpy
+scipy
+requests
+xgboost==3.4.1
+torch==2.8.0

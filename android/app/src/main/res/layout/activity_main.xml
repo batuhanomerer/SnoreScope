@@ -1,0 +1,41 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/page" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true" android:clipToPadding="false">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp" android:focusableInTouchMode="true">
+        <TextView style="@style/Note" android:text="@string/app_name" android:textSize="30sp" android:textColor="#FFFFFF"
+            android:textStyle="bold" android:gravity="center_vertical" android:drawablePadding="14dp"
+            android:drawableStart="@drawable/ic_horla"/>
+        <LinearLayout style="@style/Panel">
+            <TextView style="@style/Note" android:text="@string/live" android:letterSpacing="0.12" android:textSize="12sp"/>
+            <TextView android:id="@+id/status" style="@style/Note" android:layout_marginTop="8dp"
+                android:textSize="23sp" android:textStyle="bold" android:text="@string/offline"/>
+            <TextView android:id="@+id/detail" style="@style/Note" android:layout_marginTop="6dp"/>
+            <Button android:id="@+id/mute" style="@style/Action" android:backgroundTint="#FF9199"
+                android:text="@string/mute" android:visibility="gone"/>
+            <ProgressBar android:id="@+id/meter" style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent" android:layout_height="12dp" android:layout_marginTop="18dp"
+                android:max="70" android:progressTint="#70DEBE"/>
+            <TextView android:id="@+id/level" style="@style/Note" android:text="@string/mic_off" android:textSize="13sp"/>
+            <Button android:id="@+id/toggle" style="@style/Action" android:text="@string/start"/>
+        </LinearLayout>
+        <LinearLayout style="@style/Panel">
+            <TextView style="@style/Note" android:text="@string/connection" android:letterSpacing="0.12" android:textSize="12sp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false" android:layout_marginTop="10dp">
+                <LinearLayout android:layout_width="0dp" android:layout_weight="2" android:layout_height="wrap_content" android:orientation="vertical">
+                    <TextView style="@style/Note" android:text="@string/ip_label"/>
+                    <EditText android:importantForAutofill="no" android:id="@+id/ip" android:layout_width="match_parent" android:layout_height="52dp"
+                        android:singleLine="true" android:inputType="phone" android:digits="0123456789." android:maxLength="15" android:hint="@string/ip_hint"/>
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="12dp" android:layout_height="wrap_content" android:orientation="vertical">
+                    <TextView style="@style/Note" android:text="@string/port_label" android:labelFor="@+id/port"/>
+                    <EditText android:importantForAutofill="no" android:id="@id/port" android:layout_width="match_parent" android:layout_height="52dp"
+                        android:singleLine="true" android:inputType="number" android:maxLength="5" android:text="@string/default_port"/>
+                </LinearLayout>
+            </LinearLayout>
+            <Button android:id="@+id/connect" style="@style/Action" android:backgroundTint="#304967" android:textColor="#EFF7FF" android:text="@string/connect"/>
+        </LinearLayout>
+        <TextView style="@style/Note" android:layout_marginTop="16dp" android:textSize="13sp"
+            android:text="@string/privacy"/>
+    </LinearLayout>
+</ScrollView>

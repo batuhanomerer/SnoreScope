@@ -1,0 +1,25 @@
+﻿Experiment,Snoring clips,Model 5 detected,Model 6 detected,Other clips,Model 5 false alarms,Model 6 false alarms,New detections,Lost detections,Results file,Alarm column
+Additional test | Cross-validation with deployed negatives | Speech,40,36,40,340,5,3,4,0,additionalResults.csv,speechAlarm
+Additional test | Cross-validation with deployed negatives | Mixed,40,37,38,340,8,5,1,0,additionalResults.csv,mixedAlarm
+Additional test | Deployed model | Speech,8,6,8,340,5,3,2,0,additionalReady.csv,speechAlarm
+Additional test | Deployed model | Mixed,8,7,8,340,8,5,1,0,additionalReady.csv,mixedAlarm
+Onset check | Speech,40,34,38,,,,4,0,timingResults.csv,speechAlarm
+Onset check | Mixed,40,38,39,,,,1,0,timingResults.csv,mixedAlarm
+Short | Clean,300,300,300,340,1,1,0,0,stressResults.csv,alarm
+Short | White noise I,300,293,293,340,3,3,0,0,stressResults.csv,noisyAlarm
+Short | Positives,300,300,300,,,,0,0,externalResults.csv,alarm
+Short | Cross-validation,1000,995,995,,,,0,0,shortValidation.csv,alarm
+Long | Clean test,8,8,8,340,4,3,0,0,results.csv,alarm
+Long | Mixed,8,8,8,340,4,3,0,0,roomResults.csv,alarm
+Long | Speech,8,8,8,340,4,4,0,0,speechResults.csv,alarm
+Long | Clean cross-validation,40,39,39,1960,9,7,0,0,crossValidation.csv,alarm
+Long | Validation,8,8,8,427,3,0,0,0,results.csv,alarm
+Short | Street,300,287,287,340,2,2,0,0,noiseResults.csv,streetAlarm
+Short | Washing machine,300,287,287,340,1,1,0,0,noiseResults.csv,washerAlarm
+Short | Speech,300,287,289,340,1,1,2,0,noiseResults.csv,speechAlarm
+Short | White noise,300,293,294,340,2,2,1,0,noiseResults.csv,whiteAlarm
+Long | Cross-validation | Street,40,39,39,,,,0,0,longValidation.csv,streetAlarm
+Long | Cross-validation | Washing machine,40,38,40,,,,2,0,longValidation.csv,washerAlarm
+Long | Cross-validation | Speech,40,39,40,,,,1,0,longValidation.csv,speechAlarm
+Long | Cross-validation | White noise,40,38,40,,,,2,0,longValidation.csv,whiteAlarm
+Long | Cross-validation | Mixed,40,40,40,,,,0,0,longValidation.csv,mixedAlarm

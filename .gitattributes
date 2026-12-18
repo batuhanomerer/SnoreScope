@@ -1,0 +1,8 @@
+*.mat binary
+*.wav binary
+*.apk binary
+*.jar binary
+*.mp4 binary
+*.png binary
+android/gradlew text eol=lf
+*.bat text eol=crlf

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SnoreScope · EEM305 Signals and Systems</title>
+<style>
+:root{color-scheme:dark;--bg:#080e19;--panel:#101a2a;--edge:#22324a;--muted:#99acc6;--cyan:#5bdeff;--orange:#ff936b;--green:#51ebbf;--mono:Consolas,'Courier New',monospace}
+*{box-sizing:border-box}body{margin:0;color:#eff6ff;background:radial-gradient(ellipse at 20% 0,#0f1d30 0,transparent 58%),var(--bg);font-family:'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1780px;width:95%;margin:auto;padding:0 0 16px;min-height:100svh;display:flex;flex-direction:column}
+header,.flex,h2,button,.badge,.time,.transport{display:flex;align-items:center}header{height:clamp(68px,9.5vh,94px);gap:15px}
+h1{font-size:clamp(22px,2vw,31px);letter-spacing:-1.1px;margin:0;line-height:1.05}h1 span{color:var(--cyan)}.mark{width:40px;height:40px;display:grid;place-items:center;color:var(--cyan);border:1px solid #2c546a;border-radius:13px;background:#112f40}
+.course{padding-left:20px;border-left:1px solid #30415b;font-size:14px;color:#c0cde0}.course b{color:var(--cyan);letter-spacing:1.1px;font:600 13px var(--mono);margin-right:12px}
+button{background:none;color:#c4d2e6;cursor:pointer;border:1px solid #2a3c54;gap:8px;justify-content:center;font-size:14px;border-radius:9px;padding:9px 14px;line-height:1.2;font-family:inherit;font-weight:500}
+button:hover{background:#1a2c42;color:white;border-color:#526986}button:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:3px}
+svg{display:block;flex-shrink:0}.status{margin-left:auto;border-radius:50px;display:flex;align-items:center;gap:9px;color:var(--green);background:#10302e;padding:8px 14px;font-weight:600;font-size:14px}
+.status.hot{color:#ffac87;background:#362427}.dot{background:currentColor;box-shadow:0 0 12px currentColor;width:8px;height:8px;border-radius:50%}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(240px,1fr));gap:14px;flex:1}
+article,.dock,dialog{border:1px solid var(--edge);background:var(--panel);border-radius:16px;min-width:0}
+article{display:flex;flex-direction:column;overflow:hidden;position:relative;background:linear-gradient(155deg,#121f31 0%,#0e1828 72%)}
+h2{margin:0;font-size:clamp(16px,1.3vw,21px);letter-spacing:-.3px;font-weight:600;gap:10px}h2 svg{color:var(--c)}
+article .flex{padding:clamp(12px,2vh,22px) 3% 5px;gap:5px}.read{margin-left:auto;color:var(--c);font:600 clamp(14px,1.4vw,21px) var(--mono);white-space:nowrap}.read small{font-weight:400;font-size:12px;color:#adc0d9;margin-left:5px}
+.sub{color:var(--muted);padding:0 3%;font-size:12px;letter-spacing:.25px;display:flex;align-items:center;gap:8px}
+.plot{position:relative;flex:1;min-height:158px;margin:2px 8px 4px}canvas{position:absolute;width:100%;height:100%}
+.key{width:11px;height:10px;background:#173d3f;border:1px solid #2c7565;border-radius:2px}
+.scale{font:11px var(--mono);gap:6px;color:#c1cee0;margin-left:auto;display:flex;align-items:center}.scale i{width:clamp(55px,7vw,100px);height:8px;background:linear-gradient(90deg,#0b1024,#25236a,#4f42c8,#b43caa,#ff624b,#ffb74b,#fff5bc);border-radius:8px}
+.dock{margin-top:14px;padding:15px 20px 12px;display:grid;grid-template-columns:auto auto 1fr auto;gap:20px;align-items:center}.transport{gap:8px}.round{border:0;padding:10px;border-radius:50%}.primary{width:47px;height:47px;border-radius:50%;background:var(--cyan);border:0;color:#051522;padding:0}.primary:hover{background:#adf1ff;color:#051522}
+.time{font:15px var(--mono);gap:7px}.time span{color:var(--muted);font-size:13px}.scrub{min-width:0}.chapters{display:flex;justify-content:space-between}.chapters button{font:12px 'Segoe UI',sans-serif;color:#acc1d9;border:none;padding:0;white-space:nowrap}.chapters button.selected{color:var(--cyan)}
+input[type=range]{width:100%;margin:5px 0 10px;height:5px;appearance:none;background:linear-gradient(to right,var(--cyan) var(--progress),#2c405b var(--progress));border-radius:5px;cursor:pointer;display:block}
+input::-webkit-slider-thumb{appearance:none;width:14px;height:14px;background:#e9fcff;border-radius:100%;box-shadow:0 0 0 4px #6de0fa2b}footer{display:flex;justify-content:space-between;font:12px var(--mono);color:#8fa5c0;padding:12px 3px 0}
+dialog{max-width:590px;width:92vw;padding:26px;color:#dbe7fa;line-height:1.52}dialog::backdrop{background:#020812cf}dialog button{float:right}dialog h2{font-size:23px}dialog p{font-size:15px}dialog b,dialog a{color:var(--cyan)}
+@media(max-width:940px){.course{display:none}.grid{gap:10px}.dock{gap:12px;padding:12px}.sub{font-size:11px}}
+@media(max-width:760px){.grid{grid-template-columns:1fr;grid-template-rows:repeat(4,265px)}header{gap:8px;height:62px}.mark{display:none}.status{font-size:12px;padding:7px 9px}header button{font-size:0;gap:0;padding:8px}.dock{grid-template-columns:auto 1fr auto;position:sticky;bottom:4px;z-index:3;box-shadow:0 0 20px #080e19}.scrub{grid-area:2 / 1 / 3 / 4}.time{justify-content:center;font-size:13px;gap:3px;white-space:nowrap}.time span{font-size:11px}#sound{padding:8px;font-size:12px}.primary{height:39px;width:39px}.chapters button{font-size:11px}footer{display:block;font-size:10px}footer span{display:block;margin:3px 0}.plot{margin:0 2px}.scale{font-size:10px}}
+</style></head><body><main>
+<header><div class="mark"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.6"><path d="M3 13v4m5-9v14m5-19v24m5-16v8m5-13v18m5-12v6"/></svg></div><h1>Snore<span>Scope</span></h1><div class="course"><b>EEM305</b>Signals and Systems</div>
+<div class="status hot" id="status"><i class="dot"></i><span id="decision">Snoring detected</span></div>
+<button onclick="document.querySelector('dialog').showModal()" aria-label="About the signal analysis"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8.4"/><path d="M10 9v5M10 5v2"/></svg>How it works</button></header>
+<div class="grid">
+<article style="--c:var(--cyan)"><div class="flex"><h2><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M0 12h4l3-8 4 16 4-13 3 8 2-3h4"/></svg>Waveform</h2><div class="read" id="rms"></div></div><div class="sub">Amplitude · Last 2 seconds</div><div class="plot"><canvas aria-label="Time domain waveform"></canvas></div></article>
+<article style="--c:var(--green)"><div class="flex"><h2><svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M2 20V9M6 20V3M10 20V7M14 20V15M18 20v-8M22 20v-3"/></svg>Frequency spectrum</h2><div class="read" id="peak"></div></div><div class="sub">FFT · dBFS &nbsp; <i class="key"></i>50–500 Hz reference band</div><div class="plot"><canvas aria-label="One-sided frequency spectrum"></canvas></div></article>
+<article style="--c:#cf98ff"><div class="flex"><h2><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3.3" stroke-dasharray="3.5 2.5"><path d="M3 4h18M3 10h12M3 16h18"/><path opacity=".5" d="M15 10h6"/></svg>Spectrogram</h2><div class="scale">−100<i></i>0 dBFS</div></div><div class="sub">STFT · 40 ms Hann window · 10 ms hop</div><div class="plot"><canvas aria-label="Time frequency energy map"></canvas></div></article>
+<article style="--c:var(--orange)"><div class="flex"><h2><svg width="23" height="22" viewBox="0 0 23 22" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M1 18h6V5h6v13h4v-7h5"/></svg>Detection score</h2><div class="read" id="score"></div></div><div class="sub">MATLAB model · 1 s window · 400 ms hop</div><div class="plot"><canvas aria-label="Model score and alarm threshold over 17 seconds"></canvas></div></article></div>
+<section class="dock"><div class="transport"><button class="round" title="Restart" aria-label="Restart" id="reset"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M3 4v6h6M3.5 10A9 9 0 1 1 5 18"/></svg></button><button class="primary" id="play" title="Play from the beginning (space)" aria-label="Play"><svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor"><path id="playIcon" d="M6 3l15 9-15 9Z"/></svg></button></div><div class="time"><b id="now"></b><span>/ 00:17</span></div>
+<div class="scrub"><input type="range" id="seek" min="0" max="17" step=".01" value="10.5" aria-label="Playback position"><div class="chapters"><button data-t="0">01 &nbsp; Cough</button><button data-t="6">02 &nbsp; Snoring</button><button data-t="12">03 &nbsp; Snoring + noise</button></div></div>
+<button id="sound" aria-label="Toggle sound"><svg width="20" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M2 9h4l6-5v16l-6-5H2Z"/><path id="volume" d="M16 8l7 8m0-8-7 8"/></svg><span>Muted</span></button></section>
+<footer><span>CLASSROOM REPLAY &nbsp; / &nbsp; ESC-50 samples</span><span>16 kHz &nbsp; · &nbsp; 16-bit PCM &nbsp; · &nbsp; Mono</span></footer>
+</main>
+<dialog><button onclick="this.parentElement.close()">Close</button><h2>Reading the signals</h2>
+<p>Press <b>Space</b> to play or pause. Seek to a chapter to compare a cough, a snore and a second snore mixed with white noise at +15 dB SNR. Enable sound to hear the samples. The alarm is visual in this replay.</p>
+<p><b>Waveform</b> shows two seconds of signed samples on an adaptive vertical scale. RMS is measured over the most recent second, relative to full scale.</p>
+<p><b>FFT</b> shows a Hann-windowed 16,000-point magnitude spectrum. The readout uses the largest non-DC bin up to 4 kHz. The shaded band provides context. Power in this band alone cannot trigger an alarm.</p>
+<p><b>STFT</b> uses 640 samples per frame, 160 samples per hop and a 1,024-point FFT. Brighter colors indicate stronger frequency components.</p>
+<p><b>Detection score</b> is recorded from the MATLAB classifier every 400 ms. Scores of 90 or above trigger an alarm. The score is not a probability. The dimmed region shows later decisions. The replay continues through alarms so you can compare the signals.</p>
+<p>ESC-50 excerpts by <a href="https://freesound.org/people/Fratz/sounds/19111/">Fratz (CC BY)</a>, <a href="https://freesound.org/people/trentbh/sounds/233312/">trentbh</a> and <a href="https://freesound.org/people/sirplus/sounds/20545/">sirplus</a> (CC0). Educational use. Audio is resampled and the third clip is mixed with noise. No microphone access is used.</p></dialog>
+<script>
+const data=REPLAY_DATA;
+const $=id=>document.getElementById(id),decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),pcm=new Int16Array(decode(data.pcm).buffer), fft=decode(data.fft),spec=decode(data.spec),fs=16000;
+const canv=[...document.querySelectorAll('canvas')],chapters=[...document.querySelectorAll('[data-t]')];
+const heat=document.createElement('canvas');heat.width=spec.length/257;heat.height=257;
+const hc=heat.getContext('2d'),img=hc.createImageData(heat.width,257),colors=[[11,16,36],[37,35,106],[79,66,200],[180,60,170],[255,98,75],[255,183,75],[255,245,188]];
+for(let i=0;i<spec.length;i++){
+ let v=spec[i]*6/255,lo=Math.min(5,Math.floor(v)),k=((256-i%257)*heat.width+Math.floor(i/257))*4;
+ for(let c=0;c<3;c++)img.data[k+c]=colors[lo][c]+(colors[lo+1][c]-colors[lo][c])*(v-lo);
+ img.data[k+3]=255
+}hc.putImageData(img,0,0);
+let t=10.50,playing=false,muted=true,ctx,buf,source,anchor=0,offset=0,frame=0,initial=true;
+const num=(v,n)=>v.toFixed(n).replace('-','−');
+function render(){
+ let idx=Math.round(t*20),end=Math.round(t*fs),max=0,sum=0;
+ for(let i=Math.max(0,end-32000);i<end;i++){max=Math.max(max,Math.abs(pcm[i]));if(i>=end-fs)sum+=pcm[i]*pcm[i]}
+ const lim=[.002,.005,.01,.02,.05,.1,.2,.3,.5,.75,1].find(a=>a>=max/32768)||1;
+ const q=data.ends.filter(a=>a<=t+1e-7).length-1,score=data.scores[q],hot=score>=data.threshold;
+ $('rms').innerHTML=(sum?num(20*Math.log10(Math.sqrt(sum/fs)/32768),1):'−∞')+'<small>dBFS RMS</small>';
+ $('peak').innerHTML=(data.peaks[idx]||'—')+'<small>Hz peak</small>';
+ $('score').innerHTML=(q<0?'—':num(score,1))+'<small>/ 100</small>';
+ $('decision').textContent=q<0?'Buffering':hot?'Snoring detected':'No alarm';
+ $('status').classList.toggle('hot',hot);
+ $('now').textContent='00:'+t.toFixed(2).padStart(5,'0');
+ $('seek').value=t;$('seek').style.setProperty('--progress',t/17*100+'%');
+ chapters.forEach((b,i)=>b.classList.toggle('selected',i===Math.floor(t/6)));
+ canv.forEach((el,j)=>{
+  const w=el.clientWidth,h=el.clientHeight,dr=window.devicePixelRatio||1;
+  if(w<100||h<80)return;
+  if(el.width!==Math.round(w*dr)||el.height!==Math.round(h*dr)){el.width=Math.round(w*dr);el.height=Math.round(h*dr)}
+  const c=el.getContext('2d');c.setTransform(dr,0,0,dr,0,0);c.clearRect(0,0,w,h);
+  let L=w<420?45:54,R=w-20,T=15,B=h-40,W=R-L,H=B-T;
+  function line(x,y,z,k,col,size=1){c.strokeStyle=col;c.lineWidth=size;c.beginPath();c.moveTo(x,y);c.lineTo(z,k);c.stroke()}
+  function text(s,x,y,align='center',col='#91a8c3',size=11){c.fillStyle=col;c.textAlign=align;c.font=size+'px Consolas, monospace';c.fillText(s,x,y)}
+  const Y=v=>B-H*v;
+  let n=j===1?5:j===3?5:4;
+  for(let i=0;i<=n;i++){
+    let f=i/n,y=Y(f);
+    if(j!==2)line(L,y,R,y,'#27384f');
+    let val=[num((f*2-1)*lim,lim<.02?3:2),Math.round(100*f)-100,Math.round(4000*f),Math.round(f*100)][j];
+    text(val,L-9,y+4,'right');
+  }
+  const ticks=j===1?(W>500?8:4):j===3?(W>500?8:4):4;
+  for(let i=0;i<=ticks;i++){
+   let f=i/ticks;if(j===3&&i<ticks)f=i*16/ticks/17;let x=L+W*f;
+   if(j!==2)line(x,T,x,B,'#24364d');
+   text(j===1?f*4000:j===3?Math.round(f*17):num(-2+f*2,1),x,B+16)
+  }
+  text(['Time (s)','Frequency (Hz)','Time (s)   /   Frequency (Hz)','Playback time (s)'][j],L+W/2,h-5,'center','#a4b8d2',11);
+  c.save();c.beginPath();c.rect(L-1,T-5,W+2,H+10);c.clip();
+  if(!j){
+   line(L,Y(.5),R,Y(.5),'#385675');
+   c.strokeStyle='#5bdeff';c.lineWidth=1.1;c.beginPath();
+   for(let a=0;a<W;a++){
+    let min=Infinity,mx=-Infinity;
+    for(let k=Math.floor(a*32000/W);k<Math.floor((a+1)*32000/W);k++){let v=(pcm[end-32000+k]||0)/32768;min=Math.min(min,v);mx=Math.max(mx,v)}
+    c.lineTo(L+a,Y(.5+.5*mx/lim));c.lineTo(L+a,Y(.5+.5*min/lim));
+   }c.stroke();
+  }else if(j===1){
+   c.fillStyle='#41f4c51a';c.fillRect(L+W/80,T,W*450/4000,H);
+   let grad=c.createLinearGradient(0,T,0,B);grad.addColorStop(0,'#51ebbf55');grad.addColorStop(1,'#51ebbf02');
+   c.beginPath();for(let i=0;i<1000;i++)c.lineTo(L+W*i/999,Y(fft[idx*1000+i]/255));
+   c.strokeStyle='#51ebbf';c.lineWidth=1.1;c.stroke();c.lineTo(R,B);c.lineTo(L,B);c.closePath();c.fillStyle=grad;c.fill();
+  }else if(j===2){
+   c.fillStyle='#0b1024';c.fillRect(L,T,W,H);
+   let first=Math.round((t-2)*100),k=Math.max(0,first),count=Math.min(197+first,heat.width)-k;
+   if(count>0)c.drawImage(heat,k,0,count,257,L+(k-first+1.5)*W/200,T,count*W/200,H);
+  }else{
+   let x=v=>L+W*v/17;
+   c.beginPath();let last=0;
+   for(let i=0;i<data.scores.length;i++){let pos=x(data.ends[i]);c.lineTo(pos,Y(last));last=data.scores[i]/100;c.lineTo(pos,Y(last))}
+   c.lineTo(R,Y(last));c.lineWidth=2.3;c.strokeStyle='#ff936b';c.stroke();c.lineTo(R,B);c.lineTo(x(1),B);c.closePath();
+   let grad=c.createLinearGradient(0,T,0,B);grad.addColorStop(0,'#ff926c52');grad.addColorStop(1,'#ff926c05');c.fillStyle=grad;c.fill();
+   c.fillStyle='#08111f8a';c.fillRect(x(t),T-2,R-x(t),H+4);
+   c.setLineDash([5,5]);line(L,Y(.9),R,Y(.9),'#ffd369',1.4);c.setLineDash([]);text('Threshold 90',L+5,Y(.9)-5,'left','#ffd369',11);
+   line(x(t),T,x(t),B,'#ecf5ffb0',1.3);
+   if(q>=0){c.beginPath();c.arc(x(t),Y(score/100),4.5,0,Math.PI*2);c.fillStyle='#ffeee2';c.fill()}
+  }
+  c.restore()
+ })
+}
+function stopAudio(){if(source){try{source.stop()}catch{}source.disconnect();source=null}}
+function startAudio(){
+ stopAudio();if(muted||!playing)return;
+ if(!ctx){ctx=new AudioContext();buf=ctx.createBuffer(1,pcm.length,fs);buf.getChannelData(0).set(Float32Array.from(pcm,v=>v/32768))}
+ ctx.resume();source=ctx.createBufferSource();source.buffer=buf;source.connect(ctx.destination);source.start(0,t);
+}
+function paintButton(){ $('playIcon').setAttribute('d',playing?'M5 3h5v18H5zM14 3h5v18h-5z':'M6 3l15 9-15 9Z');$('play').setAttribute('aria-label',playing?'Pause':'Play')}
+function jump(v){initial=false;t=Math.max(0,Math.min(17,v));offset=t;anchor=performance.now();startAudio();render()}
+function toggle(){
+ playing=!playing;
+ if(playing){jump(t>=17||initial?0:t);frame=requestAnimationFrame(tick)}else{stopAudio();cancelAnimationFrame(frame)}
+ paintButton()
+}
+function tick(now){
+ if(!playing)return;
+ let next=Math.min(17,offset+Math.max(0,now-anchor)/1000);
+ if(next-t>=.025||next===17){t=next;render()}
+ if(t>=17){playing=false;stopAudio();paintButton();return}
+ frame=requestAnimationFrame(tick)
+}
+$('reset').onclick=()=>jump(0);$('play').onclick=toggle;$('seek').oninput=e=>jump(+e.target.value);
+chapters.forEach(b=>b.onclick=()=>jump(+b.dataset.t));
+$('sound').onclick=()=>{muted=!muted;$('volume').setAttribute('d',muted?'M16 8l7 8m0-8-7 8':'M16 7q5 5 0 10M19 4q8 8 0 16');$('sound').lastElementChild.textContent=muted?'Muted':'Sound on';startAudio()};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!document.querySelector('dialog').open&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}});
+window.addEventListener('resize',render);render()
+</script></body></html>

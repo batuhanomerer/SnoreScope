@@ -1,0 +1,25 @@
+# Local recordings, participant metadata and training downloads
+psg/cache/
+training8/cache/
+training9/cache/
+training8/ESC-50-master/
+training8/nahum/
+training8/khan/
+*.edf
+*.rml
+*.npz
+*.h5
+
+# Development and signing files
+*.jks
+*.keystore
+.env
+.env.*
+*.asv
+*.m~
+*.py[cod]
+__pycache__/
+.venv/
+.vscode/
+.DS_Store
+Thumbs.db
