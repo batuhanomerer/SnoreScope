@@ -2,7 +2,9 @@
 **EEM305 · Signals and Systems**  
 Real-time snoring detection with Android and MATLAB · Model 9
 
-![Interactive replay of the classroom recording](docs/Dashboard.png)
+**[Launch the interactive demo](https://batuhanomerer.github.io/SnoreScope/)** — Press Play to start. No installation or sign-in required.
+
+[![Interactive replay of the classroom recording](docs/Dashboard.png)](https://batuhanomerer.github.io/SnoreScope/)
 
 ## Try the 17-second demonstration
 
