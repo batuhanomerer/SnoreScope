@@ -2,6 +2,10 @@
 **EEM305 · Signals and Systems**  
 Real-time snoring detection with Android and MATLAB · Model 9
 
+**[Watch the SnoreScope walkthrough on YouTube](https://youtu.be/qdYW-nyhbeE)** (4 min 45 s, English)
+
+Can a loud cough fool the detector? Follow the signal from the Android microphone to MATLAB, then see how the alarm decision holds up in background noise.
+
 **[Launch the interactive demo](https://batuhanomerer.github.io/SnoreScope/)** — Press Play to start. No installation or sign-in required.
 
 [![Interactive replay of the classroom recording](docs/Dashboard.png)](https://batuhanomerer.github.io/SnoreScope/)
