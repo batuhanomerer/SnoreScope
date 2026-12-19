@@ -3,6 +3,10 @@
 
 **Objective.** Detect snoring in a continuous audio signal and return a single alarm decision to the phone. One decision rule covers both short and long events. The class demonstration uses a cough as a negative example and two snoring clips as positive examples.
 
+**[Watch the project walkthrough on YouTube](https://youtu.be/qdYW-nyhbeE)** (4 min 45 s, English)
+
+The dashboard analysis starts at 0:28 in the video. Pause the [interactive replay](https://batuhanomerer.github.io/SnoreScope/) at 10 seconds to find the same 243 Hz peak in the spectrum below.
+
 ![MATLAB dashboard with a 243 Hz peak at 10 seconds](MATLAB.png)
 
 ### System diagram
